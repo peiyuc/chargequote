@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EV Charger Installation Cost Calculator | ChargeQuote</title>
+    <meta
+      name="description"
+      content="Estimate the cost to install a Level 2 EV charger at home, including panel upgrades, wiring distance, permits, and charger type."
+    />
+    <link rel="canonical" href="https://chargequote.com/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "ChargeQuote EV Charger Installation Cost Calculator",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any",
+        "description": "Estimate the cost to install a Level 2 EV charger at home based on charger type, panel capacity, wiring distance, permits, and home type."
+      }
+    </script>
+    <script>
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="ChargeQuote home">
+        <span class="brand-mark">CQ</span>
+        <span>ChargeQuote</span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#calculator">Calculator</a>
+        <a href="#guides">Guides</a>
+        <a href="#locations">Locations</a>
+        <a class="nav-cta" href="#quote">Get quotes</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Home EV charger installation</p>
+          <h1>Estimate your Level 2 charger installation cost in minutes.</h1>
+          <p class="lede">
+            Get a practical price range based on your home type, electrical panel,
+            charger choice, wiring distance, and permit needs.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#calculator">Calculate cost</a>
+            <a class="button secondary" href="#quote">Find installers</a>
+          </div>
+        </div>
+        <div class="hero-panel" aria-label="Typical EV charger installation cost">
+          <span class="panel-label">Typical installed range</span>
+          <strong>$900 - $3,500</strong>
+          <span>Most Level 2 home charger installs, before complex upgrades.</span>
+        </div>
+      </section>
+
+      <section id="calculator" class="section calculator-section">
+        <div class="section-heading">
+          <p class="eyebrow">Cost calculator</p>
+          <h2>Build an estimate</h2>
+          <p>
+            This MVP uses transparent rule-based pricing. Later we can refine it
+            with zip-code labor data and installer quotes.
+          </p>
+        </div>
+
+        <div class="calculator-grid">
+          <form id="calculatorForm" class="tool-panel">
+            <label>
+              ZIP code
+              <input id="zip" name="zip" inputmode="numeric" maxlength="5" placeholder="94107" />
+            </label>
+
+            <label>
+              Home type
+              <select id="homeType" name="homeType">
+                <option value="single">Single-family home</option>
+                <option value="townhome">Townhome</option>
+                <option value="condo">Condo or apartment</option>
+              </select>
+            </label>
+
+            <label>
+              Charger type
+              <select id="chargerType" name="chargerType">
+                <option value="basic">Basic Level 2 charger</option>
+                <option value="smart">Smart Wi-Fi charger</option>
+                <option value="tesla">Tesla Wall Connector</option>
+                <option value="hardwired">Hardwired 48A charger</option>
+              </select>
+            </label>
+
+            <label>
+              Electrical panel capacity
+              <select id="panel" name="panel">
+                <option value="ready">Panel has available capacity</option>
+                <option value="limited">May need load management</option>
+                <option value="upgrade">Likely needs panel upgrade</option>
+                <option value="unknown">Not sure</option>
+              </select>
+            </label>
+
+            <label>
+              Distance from panel to parking
+              <select id="distance" name="distance">
+                <option value="short">Under 20 feet</option>
+                <option value="medium">20 to 50 feet</option>
+                <option value="long">50 to 100 feet</option>
+                <option value="veryLong">Over 100 feet</option>
+              </select>
+            </label>
+
+            <label class="checkbox-row">
+              <input id="permit" name="permit" type="checkbox" checked />
+              Permit likely required
+            </label>
+          </form>
+
+          <aside class="result-panel" aria-live="polite">
+            <p class="eyebrow">Estimated range</p>
+            <div class="price" id="priceRange">$900 - $1,650</div>
+            <p id="summary">
+              A straightforward Level 2 charger installation with short wiring distance.
+            </p>
+            <dl class="breakdown" id="breakdown"></dl>
+            <a class="button primary full" href="#quote">Get local installer quotes</a>
+          </aside>
+        </div>
+      </section>
+
+      <section id="quote" class="section quote-section">
+        <div class="section-heading">
+          <p class="eyebrow">Lead capture</p>
+          <h2>Get matched with EV charger installers</h2>
+          <p>
+            Submissions are sent to the lead API when Supabase is configured,
+            with local demo storage as a fallback during setup.
+          </p>
+        </div>
+
+        <form id="leadForm" class="lead-form">
+          <label>
+            Name
+            <input name="name" required placeholder="Alex Morgan" />
+          </label>
+          <label>
+            Email
+            <input name="email" type="email" required placeholder="alex@example.com" />
+          </label>
+          <label>
+            Phone
+            <input name="phone" type="tel" required placeholder="(555) 123-4567" />
+          </label>
+          <label>
+            ZIP code
+            <input name="leadZip" inputmode="numeric" maxlength="5" required placeholder="Installer ZIP code" />
+          </label>
+          <label>
+            Installation timeline
+            <select name="timeline">
+              <option>As soon as possible</option>
+              <option>Within 2 weeks</option>
+              <option>Within 1 month</option>
+              <option>Just researching</option>
+            </select>
+          </label>
+          <label>
+            Project notes
+            <textarea name="notes" rows="4" placeholder="Tell us about your charger, parking setup, or electrical panel."></textarea>
+          </label>
+          <label class="hidden-field" aria-hidden="true">
+            Company
+            <input name="company" tabindex="-1" autocomplete="off" />
+          </label>
+          <p class="form-disclaimer">
+            By submitting, you agree that ChargeQuote may use your contact details
+            to help match you with EV charger installation providers. See our
+            <a href="/privacy/">privacy policy</a>.
+          </p>
+          <button class="button primary" type="submit">Request quotes</button>
+          <p id="leadStatus" class="form-status" role="status"></p>
+        </form>
+      </section>
+
+      <section id="guides" class="section">
+        <div class="section-heading">
+          <p class="eyebrow">SEO content plan</p>
+          <h2>Cost guides to publish first</h2>
+        </div>
+        <div class="content-grid">
+          <article>
+            <h3>EV Charger Installation Cost</h3>
+            <p>Target the primary keyword and answer price, labor, permits, panels, and charger types.</p>
+            <a class="text-link" href="/cost-guides/ev-charger-installation-cost/">Read guide</a>
+          </article>
+          <article>
+            <h3>Tesla Wall Connector Installation Cost</h3>
+            <p>A high-intent page for Tesla owners comparing plug-in and hardwired installs.</p>
+            <a class="text-link" href="/cost-guides/tesla-wall-connector-installation-cost/">Read guide</a>
+          </article>
+          <article>
+            <h3>Electrical Panel Upgrade Cost</h3>
+            <p>Capture the expensive edge case where lead value is highest for electricians.</p>
+            <a class="text-link" href="/cost-guides/electrical-panel-upgrade-for-ev-charger/">Read guide</a>
+          </article>
+          <article>
+            <h3>Level 1 vs Level 2 Charging</h3>
+            <p>Educate early buyers and move them toward a quote request.</p>
+            <a class="text-link" href="/cost-guides/level-2-charger-installation-cost/">Read guide</a>
+          </article>
+        </div>
+      </section>
+
+      <section id="locations" class="section location-band">
+        <div class="section-heading">
+          <p class="eyebrow">Location pages</p>
+          <h2>Start with states where EV adoption and installer demand are strong</h2>
+        </div>
+        <div class="location-list">
+          <a href="/locations/california/">California</a>
+          <a href="/locations/texas/">Texas</a>
+          <a href="/locations/florida/">Florida</a>
+          <a href="/locations/arizona/">Arizona</a>
+          <a href="/locations/colorado/">Colorado</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>ChargeQuote MVP</span>
+      <span><a href="/privacy/">Privacy</a></span>
+    </footer>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

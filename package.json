@@ -1,0 +1,21 @@
+{
+  "name": "chargequote-seo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "EV charger installation cost calculator and SEO lead generation MVP.",
+  "scripts": {
+    "dev": "python3 -m http.server 4174",
+    "start": "python3 -m http.server 4174",
+    "validate": "node scripts/validate-site.js",
+    "set-site-url": "node scripts/set-site-url.js"
+  },
+  "keywords": [
+    "seo",
+    "lead-generation",
+    "ev-charger",
+    "calculator"
+  ],
+  "author": "",
+  "license": "UNLICENSED"
+}

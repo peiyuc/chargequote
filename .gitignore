@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.local
+.vercel/
+supabase/.temp/
+.DS_Store
+*.log
+chargequote-preview.png
+.vercel
