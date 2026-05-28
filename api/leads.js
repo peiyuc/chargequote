@@ -83,7 +83,14 @@ function normalizeLead(lead) {
     email: String(lead.email || "").trim().toLowerCase(),
     phone: String(lead.phone || "").trim(),
     zip_code: String(lead.leadZip || "").trim(),
+    city: String(lead.city || "").trim(),
+    state: String(lead.state || "").trim(),
     timeline: String(lead.timeline || "").trim(),
+    ownership: String(lead.ownership || "").trim(),
+    parking_type: String(lead.parkingType || "").trim(),
+    panel_location: String(lead.panelLocation || "").trim(),
+    has_charger: String(lead.hasCharger || "").trim(),
+    preferred_contact: String(lead.preferredContact || "").trim(),
     notes: String(lead.notes || "").trim(),
     estimate: String(lead.estimate || "").trim(),
     calculator: lead.calculator || {},
@@ -150,7 +157,12 @@ function buildEmailHtml(record) {
     <p><strong>Email:</strong> ${escapeHtml(record.email)}</p>
     <p><strong>Phone:</strong> ${escapeHtml(record.phone)}</p>
     <p><strong>ZIP:</strong> ${escapeHtml(record.zip_code)}</p>
+    <p><strong>City/State:</strong> ${escapeHtml([record.city, record.state].filter(Boolean).join(", ") || "Not provided")}</p>
     <p><strong>Timeline:</strong> ${escapeHtml(record.timeline)}</p>
+    <p><strong>Parking:</strong> ${escapeHtml(record.parking_type || "Not provided")}</p>
+    <p><strong>Panel location:</strong> ${escapeHtml(record.panel_location || "Not provided")}</p>
+    <p><strong>Has charger:</strong> ${escapeHtml(record.has_charger || "Not provided")}</p>
+    <p><strong>Preferred contact:</strong> ${escapeHtml(record.preferred_contact || "Not provided")}</p>
     <p><strong>Estimate:</strong> ${escapeHtml(record.estimate)}</p>
     <p><strong>Notes:</strong> ${escapeHtml(record.notes || "None")}</p>
   `;

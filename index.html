@@ -34,10 +34,11 @@
       </a>
       <nav class="nav" aria-label="Primary navigation">
         <a href="#calculator">Calculator</a>
-        <a href="#guides">Guides</a>
-        <a href="#locations">Locations</a>
-        <a class="nav-cta" href="#quote">Get quotes</a>
-      </nav>
+          <a href="#guides">Guides</a>
+          <a href="#locations">Locations</a>
+          <a href="/partners/">For installers</a>
+          <a class="nav-cta" href="#quote">Get quotes</a>
+        </nav>
     </header>
 
     <main>
@@ -163,6 +164,22 @@
             <input name="leadZip" inputmode="numeric" maxlength="5" required placeholder="Installer ZIP code" />
           </label>
           <label>
+            City
+            <input name="city" placeholder="San Diego" />
+          </label>
+          <label>
+            State
+            <select name="state">
+              <option value="">Select state</option>
+              <option>California</option>
+              <option>Texas</option>
+              <option>Florida</option>
+              <option>Arizona</option>
+              <option>Colorado</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label>
             Installation timeline
             <select name="timeline">
               <option>As soon as possible</option>
@@ -172,6 +189,54 @@
             </select>
           </label>
           <label>
+            Own or rent
+            <select name="ownership">
+              <option>Own</option>
+              <option>Rent</option>
+              <option>Condo owner</option>
+              <option>Property manager</option>
+              <option>Not sure</option>
+            </select>
+          </label>
+          <label>
+            Parking type
+            <select name="parkingType">
+              <option>Attached garage</option>
+              <option>Detached garage</option>
+              <option>Driveway</option>
+              <option>Assigned condo parking</option>
+              <option>Shared garage</option>
+              <option>Street parking</option>
+              <option>Not sure</option>
+            </select>
+          </label>
+          <label>
+            Panel location
+            <select name="panelLocation">
+              <option>Garage</option>
+              <option>Exterior wall</option>
+              <option>Basement</option>
+              <option>Utility room</option>
+              <option>Not sure</option>
+            </select>
+          </label>
+          <label>
+            Already have charger?
+            <select name="hasCharger">
+              <option>No, need hardware too</option>
+              <option>Yes, already purchased</option>
+              <option>Considering options</option>
+            </select>
+          </label>
+          <label>
+            Preferred contact
+            <select name="preferredContact">
+              <option>Phone</option>
+              <option>Email</option>
+              <option>Text message</option>
+            </select>
+          </label>
+          <label class="wide-field">
             Project notes
             <textarea name="notes" rows="4" placeholder="Tell us about your charger, parking setup, or electrical panel."></textarea>
           </label>

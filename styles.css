@@ -347,7 +347,7 @@ textarea:focus {
   max-width: 960px;
 }
 
-.lead-form label:nth-child(6),
+.lead-form .wide-field,
 .lead-form .hidden-field,
 .form-disclaimer,
 .lead-form .button,
